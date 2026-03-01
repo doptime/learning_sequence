@@ -107,30 +107,12 @@ func loadFrequencyList() ([]string, error) {
 		if len(row) > 1 {
 			char := row[1]
 			// 过滤掉不规范的字符
-			if char != "" && char != "?" {
+			if char != "" && char != "?" && char != "？" {
 				targetChars = append(targetChars, char)
 			}
 		}
 	}
 	return targetChars, nil
-}
-
-// 清理拆字字符串，剔除 IDS 控制符和占位符
-func cleanIDS(decomp string) []string {
-	var parts []string
-	for _, r := range decomp {
-		// 过滤结构符 (U+2FF0-U+2FFF), 空格, 问号, 以及英文字母/数字
-		if (r >= 0x2FF0 && r <= 0x2FFF) || r == '?' || r == ' ' || r < 0x4E00 {
-			// 保留基本的 CJK 字符区 (U+4E00 之后) 及其扩展区
-			// 注意：有些基础部首在 U+2F00-U+2FDF，我们也要保留
-			if r >= 0x2F00 && r <= 0x2FDF {
-				parts = append(parts, string(r))
-			}
-			continue
-		}
-		parts = append(parts, string(r))
-	}
-	return parts
 }
 
 // 加载全量拆字字典

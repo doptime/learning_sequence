@@ -11,12 +11,6 @@ import (
 
 // ---------------- 数据结构定义 ----------------
 
-// Act 代表一个微情境（一幕），固定 3 个完全不同的字
-type Act struct {
-	ActID int      `json:"act_id"`
-	Chars []string `json:"chars"` // 直接用数组存放 3 个角色，更简洁
-}
-
 // Lesson 代表一课，包含 4 幕起承转合
 type Lesson struct {
 	LessonID int   `json:"lesson_id"`
